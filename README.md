@@ -1,4 +1,4 @@
-# PC Scan Tool
+﻿# PC Scan Tool
 
 A portable Windows 10/11 scan and repair kit. Run it from a USB stick or straight on your PC.
 One click checks for malware, adware, bad startup entries, unsigned programs, system file damage, disk health and junk files.
@@ -39,7 +39,7 @@ A full guide (`HOW-TO-USE.txt`) is inside the download.
 ## Get access
 
 The download is private.
-**[Request access](../../issues/new?template=access-request.yml)**: fill in the short form, and you'll get the link once approved.
+**[Request access](https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml)**: fill in the short form, and you'll get the link once approved.
 Your request is visible on GitHub, so don't include personal details.
 
 ## Safety

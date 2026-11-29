@@ -46,6 +46,7 @@ Your request is visible on GitHub, so don't include personal details.
 
 - Scans only read. Fixes run only when you select them and confirm.
 - Removed startup entries are backed up, and a restore point is made first.
+- Keeps the PC awake while scanning (the screen may still turn off).
 - Closing the app stops every scan and background process, even after a crash.
 - A watchdog restarts stuck scans and cancels them (with a notification) after 3 stalls.
 - Third-party tools are downloaded from their official publishers and are not bundled.

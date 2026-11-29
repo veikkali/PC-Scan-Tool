@@ -1,0 +1,40 @@
+name: Request access
+description: Ask for the PC Scan Tool download link
+title: "Access request: "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. This request is **public**, so please don't add personal details (email, phone, address).
+        If approved, you'll be invited to the private download repository with the GitHub account below.
+  - type: input
+    id: github
+    attributes:
+      label: GitHub username
+      description: The account that should get access.
+      placeholder: e.g. octocat
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: How will you use it?
+      options:
+        - Run on my own PC
+        - From a USB stick on several PCs
+        - Helping friends or family
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else? (optional)
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirm
+      options:
+        - label: I will only run PC Scan Tool on computers I own or have permission to manage.
+          required: true

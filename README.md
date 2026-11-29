@@ -1,4 +1,6 @@
-﻿# PC Scan Tool
+# PC Scan Tool
+
+**Website: [veikkali.github.io/PC-Scan-Tool](https://veikkali.github.io/PC-Scan-Tool/)** &nbsp;·&nbsp; **[Request access](https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml)**
 
 A portable Windows 10/11 scan and repair kit. Run it from a USB stick or straight on your PC.
 One click checks for malware, adware and browser hijacks, hidden autostarts, risky programs, weak security settings, outdated apps, system damage, disk health and junk.

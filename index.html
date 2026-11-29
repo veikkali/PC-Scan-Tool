@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Scan Tool – portable Windows scan &amp; repair kit</title>
+<meta name="description" content="One click checks a Windows PC for malware, adware, hidden autostarts, weak security settings, outdated apps, system damage and junk. Nothing changes until you choose, and every fix can be undone.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z' fill='%23238636'/><circle cx='29' cy='29' r='9' fill='none' stroke='white' stroke-width='4'/><path d='m36 36 8 8' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>">
+<style>
+  :root {
+    --bg: #0d1117; --bg2: #111418; --panel: #161b22; --panel2: #1a1f26; --line: #2a313b;
+    --text: #e6edf3; --muted: #8b949e; --dim: #6e7681;
+    --green: #238636; --green2: #3fb950; --red: #da3633; --red2: #ff7b72; --blue: #1f6feb; --blue2: #58a6ff; --yellow: #d29922;
+    --radius: 14px; --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--blue2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .brand svg { width: 30px; height: 30px; }
+  .links { display: flex; gap: 26px; align-items: center; font-size: 15px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--text); text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 16px; border: 1px solid transparent; transition: transform .15s, filter .15s; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.1); }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-sm { padding: 8px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; padding: 88px 0 56px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -40% -10% auto; height: 640px; background:
+      radial-gradient(600px 300px at 20% 30%, rgba(35,134,54,.28), transparent 70%),
+      radial-gradient(500px 300px at 80% 20%, rgba(31,111,235,.22), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; background: var(--panel); }
+  .eyebrow b { color: var(--green2); font-weight: 600; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; margin: 18px 0 18px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, var(--green2), var(--blue2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 30px; max-width: 560px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .trust div { display: flex; align-items: center; gap: 8px; }
+  .trust svg { width: 18px; height: 18px; color: var(--green2); flex: none; }
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); overflow: hidden; background: var(--bg2); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 8px 0 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; text-align: center; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 72px 0; }
+  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+  .sec-head h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 0 0 10px; letter-spacing: -.01em; }
+  .sec-head p { color: var(--muted); margin: 0; font-size: 17px; }
+
+  /* scans */
+  .scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .scan { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; transition: border-color .2s, transform .2s; }
+  .scan:hover { border-color: #3a434f; transform: translateY(-2px); }
+  .scan h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .scan p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 5px; }
+  .tag.crit { background: #5a1517; color: var(--red2); }
+  .tag.sys { background: #16325c; color: var(--blue2); }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px 22px; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; left: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 5px var(--bg); }
+  .step h3 { margin: 6px 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .sev { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .sev span { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+  .sev .c { color: var(--red2); } .sev .r { color: var(--yellow); } .sev .n { color: var(--green2); }
+
+  /* safety */
+  .safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card .ic { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: rgba(35,134,54,.15); color: var(--green2); margin-bottom: 12px; }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* engines table */
+  .engines { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .engines th, .engines td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  .engines th { background: var(--panel2); color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  .engines tr:last-child td { border-bottom: 0; }
+  .engines td:first-child { font-weight: 600; white-space: nowrap; }
+  .engines td.muted { color: var(--muted); }
+
+  /* access */
+  .access { background: linear-gradient(135deg, rgba(35,134,54,.18), rgba(31,111,235,.14)); border: 1px solid var(--line); border-radius: 20px; padding: 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .access h2 { margin: 0 0 10px; font-size: 32px; }
+  .access p { color: var(--muted); margin: 0 0 6px; }
+  .access ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+  .access .side { text-align: center; }
+  .access .note { font-size: 13px; color: var(--dim); margin-top: 12px; }
+
+  /* faq */
+  .faq { max-width: 820px; margin: 0 auto; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  .req { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+  .req span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 920px) {
+    .hero .wrap, .access { grid-template-columns: 1fr; }
+    .shot { transform: none; }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+    .safe { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps, .safe { grid-template-columns: 1fr; }
+    .access { padding: 28px; }
+    .engines td:first-child { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PC Scan Tool home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z" fill="#238636"/><circle cx="29" cy="29" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="m36 36 8 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      PC Scan Tool
+    </a>
+    <div class="links">
+      <a href="#scans">Scans</a>
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>Version 2.0</b> · own scan engines · no installs</span>
+      <h1>Check your whole PC <span>in one click.</span></h1>
+      <p class="lead">A portable Windows scan and repair kit. Run it from a USB stick or straight on your PC. It finds malware, adware, hidden autostarts, weak security settings, outdated apps, system damage and junk. Nothing changes until you choose what to fix, and every fix can be undone.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access →</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Read-only scans</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Undo for every fix</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Runs from USB</div>
+      </div>
+    </div>
+    <div class="shot"><img src="images/main-window.png" alt="PC Scan Tool main window: Run All button, 11 scans with progress bars, numbered findings and Actions Taken" width="1024" height="901"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>11</b><span>scans in one run</span></div>
+    <div class="stat"><b>0</b><span>third-party downloads</span></div>
+    <div class="stat"><b>~5 min</b><span>typical Run All</span></div>
+    <div class="stat"><b>100%</b><span>of fixes reversible</span></div>
+  </div>
+</div>
+
+<section id="scans">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What it checks</h2>
+      <p><b style="color:var(--red2)">Critical</b> scans look for threats and weakened protection. <b style="color:var(--blue2)">System</b> scans keep Windows healthy and tidy.</p>
+    </div>
+    <div class="scans">
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Malware</h3><p>Microsoft Defender quick or full scan, run and tracked from one place.</p></div>
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Adware &amp; hijacks</h3><p>Browser policies, risky extensions, a changed search engine, proxy and hosts tampering, unwanted programs.</p></div>
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Startup entries</h3><p>Run keys, startup folders, tasks, services, drivers, WMI, Winlogon and program hijacks.</p></div>
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Unsigned files</h3><p>Unsigned or badly signed programs in risky places, double-checked by Defender's cloud.</p></div>
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Running programs</h3><p>Unsigned programs running from user folders, and what they connect to on the internet.</p></div>
+      <div class="scan"><h3><span class="tag crit">CRITICAL</span>Security settings</h3><p>Defender and its exclusions, firewall, UAC, SmartScreen, Secure Boot, BitLocker, Remote Desktop, SMBv1.</p></div>
+      <div class="scan"><h3><span class="tag sys">SYSTEM</span>System files</h3><p>Damaged Windows files, checked with SFC and DISM.</p></div>
+      <div class="scan"><h3><span class="tag sys">SYSTEM</span>Disk health</h3><p>Drive health, wear, temperature and file system errors.</p></div>
+      <div class="scan"><h3><span class="tag sys">SYSTEM</span>Updates</h3><p>Pending Windows updates, plus outdated apps that can be updated in one go.</p></div>
+      <div class="scan"><h3><span class="tag sys">SYSTEM</span>Stability</h3><p>Blue screens, crashing apps, disk and hardware errors from the last 14 days.</p></div>
+      <div class="scan"><h3><span class="tag sys">SYSTEM</span>Junk &amp; disk use</h3><p>Temp files, caches, the Recycle Bin, old downloads and a map of your biggest folders.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><h2>How it works</h2><p>Four steps. You stay in control the whole time.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Start</h3><p>Unzip anywhere, even onto a USB stick. Double-click <b>PCScanTool.exe</b> and approve the Windows prompt.</p></div>
+      <div class="step"><h3>Scan</h3><p>Press <b>RUN ALL</b>, or run a single scan. Progress shows live, and the PC stays usable.</p></div>
+      <div class="step"><h3>Choose</h3><p>Findings come numbered and sorted. Tick what you want fixed.</p>
+        <div class="sev"><span class="c">Critical</span><span class="r">Recommended</span><span class="n">No harm to do</span></div></div>
+      <div class="step"><h3>Fix &amp; report</h3><p>Press <b>Apply selected</b>. <b>Actions Taken</b> lists every change, and <b>Report</b> saves a summary.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <div class="sec-head"><h2>Built to be safe</h2><p>Repairing a PC should never make things worse.</p></div>
+    <div class="safe">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h3>Everything can be undone</h3><p>A restore point comes first. Files are quarantined, startup items are disabled and settings are backed up. Restore any of it from Admin.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Scans only look</h3><p>Nothing changes until you tick a finding and confirm. Each finding explains why it matters.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by default</h3><p>Everything runs on your PC. Optional VirusTotal checks send only file fingerprints (hashes), using your own key.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Watchdog</h3><p>A stuck scan restarts automatically. After 3 stalls it's cancelled, and you get a notification.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></div><h3>Clean shutdown</h3><p>Closing the app stops every scan and background process, even after a crash or a Task Manager kill.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Polite to your PC</h3><p>Low priority keeps games and work smooth, and the PC stays awake until scanning is done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Own engines, standard Windows features</h2><p>Version 2 does the work with its own clean-room engines. It needs no extra tools and nothing to download.</p></div>
+    <table class="engines">
+      <tr><th>Engine</th><th>What it does</th><th>Speed (typical PC)</th></tr>
+      <tr><td>Startup inventory</td><td class="muted">Finds every autostart, including hidden persistence such as WMI subscriptions and program hijacks, and flags suspicious command lines</td><td>~5 s</td></tr>
+      <tr><td>Signature engine</td><td class="muted">Checks digital signatures of thousands of programs in parallel, with a reputation check by Defender's cloud</td><td>~3 min</td></tr>
+      <tr><td>Adware &amp; hijack</td><td class="muted">Detects by behaviour: browser policies, extensions, search engine, proxy, hosts. Its rules can be updated without changing code</td><td>~7 s</td></tr>
+      <tr><td>Disk map</td><td class="muted">Measures folder sizes in parallel to show where your space went</td><td>~45 s</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="access" style="padding-top:0">
+  <div class="wrap">
+    <div class="access">
+      <div>
+        <h2>Get PC Scan Tool</h2>
+        <p>The download is private and shared on request.</p>
+        <ol>
+          <li>Open the short request form (needs a free GitHub account).</li>
+          <li>Enter your GitHub username and how you'll use it.</li>
+          <li>Once approved, you get access to the download.</li>
+        </ol>
+      </div>
+      <div class="side">
+        <a class="btn btn-primary" href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access →</a>
+        <p class="note">Requests are visible on GitHub, so don't include personal details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>Does it replace my antivirus?</summary><p>No. It works with Microsoft Defender and checks that Defender is switched on and set up properly. Keep Defender (or your antivirus) on.</p></details>
+      <details><summary>Will it delete anything by itself?</summary><p>Never. Scans only read. You choose every fix, and files go to Quarantine instead of being deleted. Emptying the Recycle Bin is the one permanent action, and it asks you first.</p></details>
+      <details><summary>Does it need the internet?</summary><p>Only for Defender's cloud checks, Windows and app updates, and the optional VirusTotal lookups. Everything else works offline.</p></details>
+      <details><summary>Why does Windows ask for admin rights?</summary><p>Checking system files, drivers and security settings needs admin access. You approve the prompt once when the app starts.</p></details>
+      <details><summary>Can I run it on several PCs?</summary><p>Yes. Copy the folder to a USB stick and run it on any Windows 10 or 11 PC you own or manage. Each run saves its own report.</p></details>
+    </div>
+    <div class="req"><span>Windows 10 / 11 (64-bit)</span><span>Admin rights</span><span>About 1 MB on disk</span><span>No installation</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 PC Scan Tool. Use only on computers you own or are allowed to manage.</div>
+    <div><a href="https://github.com/veikkali/PC-Scan-Tool">GitHub</a> · <a href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access</a></div>
+  </div>
+</footer>
+</body>
+</html>

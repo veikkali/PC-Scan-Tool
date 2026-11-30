@@ -21,7 +21,7 @@ One click checks for malware, adware and browser hijacks, hidden autostarts, ris
 | System files | Damaged Windows files (SFC + DISM) |
 | Disk health | Drive health and file system |
 | Updates | Pending Windows updates and outdated apps |
-| Stability | Blue screens, crashes, disk and hardware errors |
+| Stability | Blue screens (and the driver behind them), freezes, graphics driver failures, crashes, disk and hardware errors |
 | Junk & disk use | Temp files, caches, Recycle Bin, biggest folders |
 
 All engines are built in, with no third-party downloads. They use only standard Windows features.

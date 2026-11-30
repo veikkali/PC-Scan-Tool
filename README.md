@@ -33,6 +33,8 @@ All engines are built in, with no third-party downloads. They use only standard 
 3. Tick the findings you want fixed. They're sorted **Critical**, then **Recommended**, then **No Harm To Do**. Then press **Apply selected**.
 4. **Actions Taken** shows what was done, and **Report** opens an HTML summary.
 
+**Light or dark mode**: the sun/moon button (top right) switches it, or set Admin > Appearance to follow Windows.
+
 **Admin** (top right): choose what RUN ALL includes, Defender Quick or Full, an optional VirusTotal key, and **Undo & quarantine** to restore anything.
 
 A full guide (`HOW-TO-USE.txt`) is inside the download.

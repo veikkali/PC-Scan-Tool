@@ -6,13 +6,28 @@
 <title>PC Scan Tool – portable Windows scan &amp; repair kit</title>
 <meta name="description" content="One click checks a Windows PC for malware, adware, hidden autostarts, weak security settings, outdated apps, system damage and junk. Nothing changes until you choose, and every fix can be undone.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z' fill='%23238636'/><circle cx='29' cy='29' r='9' fill='none' stroke='white' stroke-width='4'/><path d='m36 36 8 8' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>">
+<script>
+  (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {} if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; })();
+</script>
 <style>
   :root {
     --bg: #0d1117; --bg2: #111418; --panel: #161b22; --panel2: #1a1f26; --line: #2a313b;
     --text: #e6edf3; --muted: #8b949e; --dim: #6e7681;
     --green: #238636; --green2: #3fb950; --red: #da3633; --red2: #ff7b72; --blue: #1f6feb; --blue2: #58a6ff; --yellow: #d29922;
     --radius: 14px; --max: 1120px;
+    --nav: rgba(13,17,23,.82); --line2: #3a434f; --critbg: #3a1518; --sysbg: #122440; --icbg: rgba(35,134,54,.15);
+    --shadow: 0 30px 80px rgba(0,0,0,.55); --glow1: rgba(35,134,54,.28); --glow2: rgba(31,111,235,.22);
+    color-scheme: dark;
   }
+  :root[data-theme="light"] {
+    --bg: #f6f8fa; --bg2: #eef1f4; --panel: #ffffff; --panel2: #f3f5f7; --line: #d9dee4; --line2: #b9c1ca;
+    --text: #1f2328; --muted: #57606a; --dim: #6e7781;
+    --green: #1f883d; --green2: #1a7f37; --red: #cf222e; --red2: #cf222e; --blue: #0969da; --blue2: #0969da; --yellow: #9a6700;
+    --nav: rgba(246,248,250,.85); --critbg: #ffebe9; --sysbg: #ddf4ff; --icbg: rgba(31,136,61,.12);
+    --shadow: 0 24px 60px rgba(31,35,40,.16); --glow1: rgba(31,136,61,.16); --glow2: rgba(9,105,218,.12);
+    color-scheme: light;
+  }
+  body, nav, .scan, .stat, .step, .card, details, .engines { transition: background-color .25s, border-color .25s, color .25s; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
@@ -21,7 +36,7 @@
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
   /* nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--nav); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
   .brand svg { width: 30px; height: 30px; }
@@ -37,8 +52,8 @@
   /* hero */
   .hero { position: relative; padding: 88px 0 56px; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: -40% -10% auto; height: 640px; background:
-      radial-gradient(600px 300px at 20% 30%, rgba(35,134,54,.28), transparent 70%),
-      radial-gradient(500px 300px at 80% 20%, rgba(31,111,235,.22), transparent 70%); pointer-events: none; }
+      radial-gradient(600px 300px at 20% 30%, var(--glow1), transparent 70%),
+      radial-gradient(500px 300px at 80% 20%, var(--glow2), transparent 70%); pointer-events: none; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
   .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; background: var(--panel); }
   .eyebrow b { color: var(--green2); font-weight: 600; }
@@ -49,8 +64,16 @@
   .trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: 14px; }
   .trust div { display: flex; align-items: center; gap: 8px; }
   .trust svg { width: 18px; height: 18px; color: var(--green2); flex: none; }
-  .shot { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02); overflow: hidden; background: var(--bg2); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: var(--bg2); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
   .shot img { display: block; width: 100%; height: auto; }
+  .shot .light, :root[data-theme="light"] .shot .dark { display: none; }
+  :root[data-theme="light"] .shot .light { display: block; }
+  .theme-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; transition: border-color .2s, transform .15s; }
+  .theme-btn:hover { border-color: var(--line2); transform: translateY(-1px); }
+  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn .sun, :root[data-theme="light"] .theme-btn .moon { display: none; }
+  :root[data-theme="light"] .theme-btn .sun { display: block; }
+  .theme-btn:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--blue2); outline-offset: 2px; }
 
   /* stats */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 8px 0 0; }
@@ -66,12 +89,12 @@
   /* scans */
   .scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .scan { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; transition: border-color .2s, transform .2s; }
-  .scan:hover { border-color: #3a434f; transform: translateY(-2px); }
+  .scan:hover { border-color: var(--line2); transform: translateY(-2px); }
   .scan h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
   .scan p { margin: 0; color: var(--muted); font-size: 15px; }
   .tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 5px; }
-  .tag.crit { background: #5a1517; color: var(--red2); }
-  .tag.sys { background: #16325c; color: var(--blue2); }
+  .tag.crit { background: var(--critbg); color: var(--red2); }
+  .tag.sys { background: var(--sysbg); color: var(--blue2); }
 
   /* steps */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
@@ -86,7 +109,7 @@
   /* safety */
   .safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .card .ic { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: rgba(35,134,54,.15); color: var(--green2); margin-bottom: 12px; }
+  .card .ic { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: var(--icbg); color: var(--green2); margin-bottom: 12px; }
   .card .ic svg { width: 22px; height: 22px; }
   .card h3 { margin: 0 0 6px; font-size: 17px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -150,6 +173,10 @@
       <a href="#how">How it works</a>
       <a href="#safety">Safety</a>
       <a href="#faq">FAQ</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Switch light / dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm" href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access</a>
     </div>
   </div>
@@ -158,7 +185,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow"><b>Version 2.0</b> · own scan engines · no installs</span>
+      <span class="eyebrow"><b>New in 2.1</b> · light &amp; dark mode · own scan engines</span>
       <h1>Check your whole PC <span>in one click.</span></h1>
       <p class="lead">A portable Windows scan and repair kit. Run it from a USB stick or straight on your PC. It finds malware, adware, hidden autostarts, weak security settings, outdated apps, system damage and junk. Nothing changes until you choose what to fix, and every fix can be undone.</p>
       <div class="cta">
@@ -171,7 +198,7 @@
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Runs from USB</div>
       </div>
     </div>
-    <div class="shot"><img src="images/main-window.png" alt="PC Scan Tool main window: Run All button, 11 scans with progress bars, numbered findings and Actions Taken" width="1024" height="901"></div>
+    <div class="shot"><img class="dark" src="images/main-window.png" alt="PC Scan Tool main window in dark mode: Run All button, 11 scans with progress bars, numbered findings and Actions Taken" width="1060" height="925"><img class="light" src="images/main-window-light.png" alt="PC Scan Tool main window in light mode" width="1060" height="925" loading="lazy"></div>
   </div>
 </header>
 
@@ -228,7 +255,7 @@
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by default</h3><p>Everything runs on your PC. Optional VirusTotal checks send only file fingerprints (hashes), using your own key.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Watchdog</h3><p>A stuck scan restarts automatically. After 3 stalls it's cancelled, and you get a notification.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></div><h3>Clean shutdown</h3><p>Closing the app stops every scan and background process, even after a crash or a Task Manager kill.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Polite to your PC</h3><p>Low priority keeps games and work smooth, and the PC stays awake until scanning is done.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3>Polite to your PC</h3><p>Low priority keeps games and work smooth, and the PC stays awake until scanning is done. Light or dark mode, or follow Windows.</p></div>
     </div>
   </div>
 </section>
@@ -286,5 +313,11 @@
     <div><a href="https://github.com/veikkali/PC-Scan-Tool">GitHub</a> · <a href="https://github.com/veikkali/PC-Scan-Tool/issues/new?template=access-request.yml">Request access</a></div>
   </div>
 </footer>
+<script>
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+</script>
 </body>
 </html>
